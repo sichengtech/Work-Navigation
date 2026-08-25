@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>管理后台</title>
+    <link href="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+
+<div class="admin-layout">
+
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-mark">◆</div>
+            <div>
+                <div class="brand-title">导航管理</div>
+                <div class="brand-version" th:text="${appVersion}">V1.1</div>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <button type="button" class="nav-link-btn" data-panel="site">
+                <span class="nav-link-name">⚙ 站点设置</span>
+            </button>
+            <div class="sidebar-label">分类</div>
+            <button type="button" class="nav-link-btn"
+                    th:each="category, catStat : ${navData.datas}"
+                    th:attr="data-panel='cat-' + ${catStat.index}">
+                <span class="nav-link-name" th:text="${category.name}">分类名称</span>
+                <span class="nav-count" th:text="${#lists.size(category.list)}">0</span>
+            </button>
+            <div th:if="${#lists.isEmpty(navData.datas)}" class="sidebar-label" style="letter-spacing:0;text-transform:none;">暂无分类</div>
+            <button type="button" class="btn-add-category" onclick="showAddCategoryModal()">+ 添加分类</button>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="/">← 前台</a>
+            <a href="/admin/logout">退出登录</a>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <!-- 站点设置面板 -->
+        <section class="panel" id="panel-site">
+            <div class="panel-header">
+                <div class="panel-title">
+                    <h2>站点设置</h2>
+                    <span class="panel-count">全局配置，保存后前台立即生效</span>
+                </div>
+            </div>
+            <div class="panel-card">
+                <div class="site-form">
+                    <div class="form-field">
+                        <label for="siteTitleInput">站点标题</label>
+                        <input type="text" id="siteTitleInput" class="form-control" th:value="${siteTitle}">
+                    </div>
+                    <div class="form-field">
+                        <label for="siteSubtitleInput">副标题</label>
+                        <input type="text" id="siteSubtitleInput" class="form-control" th:value="${siteSubtitle}">
+                    </div>
+                    <div class="form-field">
+                        <label for="siteFooterInput">页脚</label>
+                        <input type="text" id="siteFooterInput" class="form-control" th:value="${siteFooter}">
+                    </div>
+                    <div class="form-field">
+                        <label for="siteThemeInput">首页风格</label>
+                        <select id="siteThemeInput" class="form-select">
+                            <option th:each="theme : ${themes}"
+                                    th:value="${theme.code}"
+                                    th:text="${theme.displayName}"
+                                    th:selected="${theme.code == siteTheme}">极光玻璃</option>
+                        </select>
+                    </div>
+                    <div class="site-form-actions">
+                        <button type="button" class="btn-glow" onclick="saveSiteConfig()">保存设置</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 分类面板 -->
+        <section class="panel"
+                 th:each="category, catStat : ${navData.datas}"
+                 th:id="'panel-cat-' + ${catStat.index}"
+                 th:attr="data-cat-index=${catStat.index},data-name=${category.name},data-sort=${category.sort}">
+            <div class="panel-header">
+                <div class="panel-title">
+                    <h2 th:text="${category.name}">分类名称</h2>
+                    <span class="panel-count" th:text="${#lists.size(category.list)} + ' 个导航'">0 个导航</span>
+                </div>
+                <div class="panel-actions">
+                    <button type="button" class="btn-ghost" th:onclick="'editCategory(' + ${catStat.index} + ')'">编辑分类</button>
+                    <button type="button" class="btn-ghost-danger" th:onclick="'deleteCategory(' + ${catStat.index} + ')'">删除分类</button>
+                    <button type="button" class="btn-glow" th:onclick="'addItem(' + ${catStat.index} + ')'">+ 添加导航</button>
+                </div>
+            </div>
+            <div class="item-grid" th:id="'cat-body-' + ${catStat.index}">
+                <div th:each="item, itemStat : ${category.list}" class="item-card"
+                     th:attr="data-item-index=${itemStat.index},data-sort=${item.sort},data-url=${item.url}">
+                    <div class="item-card-top">
+                        <div class="item-name" th:text="${item.name}">名称</div>
+                        <div class="item-actions">
+                            <button type="button" th:onclick="'editItem(' + ${catStat.index} + ',' + ${itemStat.index} + ')'">编辑</button>
+                            <button type="button" class="act-danger" th:onclick="'deleteItem(' + ${catStat.index} + ',' + ${itemStat.index} + ')'">删除</button>
+                        </div>
+                    </div>
+                    <div class="item-meta" th:if="${item.sort != 0 || #strings.isEmpty(item.url) == false}">
+                        <span th:if="${item.sort != 0}" class="chip">排序 <span th:text="${item.sort}">0</span></span>
+                        <span th:if="${#strings.isEmpty(item.url) == false}" class="chip chip-direct">单一地址 ↗</span>
+                    </div>
+                    <div th:if="${#strings.isEmpty(item.url) == false}" class="direct-url">
+                        <a th:href="${item.url}" th:text="${item.url}" target="_blank">url</a>
+                    </div>
+                    <div th:if="${#strings.isEmpty(item.url) == true}" class="env-url-list">
+                        <span th:each="envUrl : ${item.items}" class="env-url-item" th:attr="data-sort=${envUrl.sort}">
+                            <span class="env-label" th:text="${envUrl.env}">环境</span>
+                            <span class="env-url" th:text="${envUrl.url}">url</span>
+                        </span>
+                    </div>
+                    <div th:if="${#strings.isEmpty(item.instruction) == false}" class="instruction-text" th:text="${item.instruction}">
+                        说明
+                    </div>
+                </div>
+                <div th:if="${#lists.isEmpty(category.list)}" class="empty-tip">
+                    暂无导航，点击右上角"+ 添加导航"按钮添加
+                </div>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<!-- 分类编辑 Modal -->
+<div class="modal fade" id="categoryEditModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">编辑分类</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="categoryEditForm">
+                    <input type="hidden" id="catEditIndex">
+                    <div class="mb-3">
+                        <label class="form-label">分类名称 <span class="text-danger">*</span></label>
+                        <input type="text" id="catEditName" class="form-control" placeholder="分类名称" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">排序序号</label>
+                        <input type="number" id="catEditSort" class="form-control" value="0" min="0" style="width:120px;">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                <button type="button" class="btn btn-primary" onclick="saveCategoryEdit()">保存</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 添加/编辑导航项 Modal -->
+<div class="modal fade" id="itemModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="itemModalTitle">添加导航</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="itemForm">
+                    <input type="hidden" id="itemCategoryIndex">
+                    <input type="hidden" id="itemIndex">
+
+                    <div class="form-section">
+                        <div class="form-section-title">基本信息</div>
+                        <div class="mb-3">
+                            <label class="form-label">导航名称 <span class="text-danger">*</span></label>
+                            <input type="text" id="itemName" class="form-control" placeholder="如：门户网站" required>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-3">
+                                <label class="form-label">排序序号</label>
+                                <input type="number" id="itemSort" class="form-control" value="0" min="0">
+                            </div>
+                            <div class="col-md-9">
+                                <label class="form-label">导航说明</label>
+                                <input type="text" id="itemInstruction" class="form-control" placeholder="可选，在名称下方显示灰色说明文字">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <div class="form-section-title">单一地址</div>
+                        <div class="form-section-desc">适用于只有一个入口的系统。填写后，前台该导航的名称本身成为可点击链接，点击直接打开。与下方多环境地址二选一，两者都填时以单一地址优先。</div>
+                        <div class="form-section-example">前台效果：<span class="example-link">企业邮箱</span><span class="example-note">（名称即链接）</span></div>
+                        <input type="text" id="itemUrl" class="form-control" placeholder="如：https://xxx.com">
+                    </div>
+
+                    <div class="form-section">
+                        <div class="form-section-title">多环境地址</div>
+                        <div class="form-section-desc">适用于有生产/测试等多套环境的系统。每行一个环境入口，前台该导航显示多个环境标签，分别跳转。不填单一地址时才生效。</div>
+                        <div class="form-section-example">前台效果：<span class="example-name">门户网站</span><span class="example-chip">生产环境</span><span class="example-chip">测试环境</span></div>
+                        <div id="envUrlList">
+                            <div class="env-row">
+                                <input type="number" class="form-control form-control-sm sort-input" placeholder="序号" value="0" min="0">
+                                <input type="text" class="form-control form-control-sm env-input" placeholder="环境，如：生产环境">
+                                <input type="text" class="form-control form-control-sm url-input" placeholder="地址，如：https://xxx.com">
+                                <button type="button" class="btn btn-sm btn-outline-success" onclick="addEnvRow(this)">+</button>
+                            </div>
+                        </div>
+                        <div class="form-text">序号越小的排越前。空行自动忽略。单一地址和多环境地址二选一即可。</div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                <button type="button" class="btn btn-primary" onclick="saveItem()">保存</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 添加分类 Modal -->
+<div class="modal fade" id="categoryModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">添加分类</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="categoryForm">
+                    <div class="mb-3">
+                        <label class="form-label">分类名称 <span class="text-danger">*</span></label>
+                        <input type="text" id="categoryName" class="form-control" placeholder="如：业务系统入口" required>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                <button type="button" class="btn btn-success" onclick="saveCategory()">保存</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script>
+/* ========== 面板切换 ========== */
+function switchPanel(key) {
+    var panel = document.getElementById('panel-' + key);
+    if (!panel) {
+        key = 'site';
+        panel = document.getElementById('panel-site');
+    }
+    document.querySelectorAll('.panel').forEach(function(p) { p.classList.remove('active'); });
+    document.querySelectorAll('.nav-link-btn').forEach(function(b) {
+        b.classList.toggle('active', b.getAttribute('data-panel') === key);
+    });
+    panel.classList.add('active');
+    localStorage.setItem('admin-active-panel', key);
+}
+
+(function initPanels() {
+    document.querySelectorAll('.nav-link-btn').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+            switchPanel(btn.getAttribute('data-panel'));
+        });
+    });
+    switchPanel(localStorage.getItem('admin-active-panel') || 'site');
+})();
+
+/* ========== 业务操作 ========== */
+function addEnvRow(btn) {
+    var row = document.createElement('div');
+    row.className = 'env-row';
+    row.innerHTML = '<input type="number" class="form-control form-control-sm sort-input" placeholder="序号" value="0" min="0">' +
+                    '<input type="text" class="form-control form-control-sm env-input" placeholder="环境，如：生产环境">' +
+                    '<input type="text" class="form-control form-control-sm url-input" placeholder="地址，如：https://xxx.com">' +
+                    '<button type="button" class="btn btn-sm btn-outline-success" onclick="addEnvRow(this)">+</button>' +
+                    '<button type="button" class="btn btn-sm btn-outline-danger" onclick="this.parentElement.remove()">-</button>';
+    if (btn) {
+        btn.parentElement.parentElement.insertBefore(row, btn.parentElement.nextSibling);
+    } else {
+        document.getElementById('envUrlList').appendChild(row);
+    }
+}
+
+function addItem(catIndex) {
+    document.getElementById('itemModalTitle').textContent = '添加导航';
+    document.getElementById('itemCategoryIndex').value = catIndex;
+    document.getElementById('itemIndex').value = '';
+    document.getElementById('itemName').value = '';
+    document.getElementById('itemSort').value = '0';
+    document.getElementById('itemUrl').value = '';
+    document.getElementById('itemInstruction').value = '';
+    document.getElementById('envUrlList').innerHTML = '';
+    addEnvRow(null);
+    new bootstrap.Modal(document.getElementById('itemModal')).show();
+}
+
+function editItem(catIndex, itemIndex) {
+    document.getElementById('itemModalTitle').textContent = '编辑导航';
+    document.getElementById('itemCategoryIndex').value = catIndex;
+    document.getElementById('itemIndex').value = itemIndex;
+
+    var catBody = document.getElementById('cat-body-' + catIndex);
+    var itemCards = catBody.querySelectorAll('.item-card');
+    var card = itemCards[itemIndex];
+
+    var nameEl = card.querySelector('.item-name');
+    document.getElementById('itemName').value = nameEl ? nameEl.textContent.trim() : '';
+
+    var sortVal = card.getAttribute('data-sort');
+    document.getElementById('itemSort').value = (sortVal && sortVal !== '0') ? sortVal : '0';
+
+    var urlVal = card.getAttribute('data-url');
+    document.getElementById('itemUrl').value = (urlVal && urlVal !== 'null' && urlVal !== '') ? urlVal : '';
+
+    var envItems = card.querySelectorAll('.env-url-item');
+    document.getElementById('envUrlList').innerHTML = '';
+    envItems.forEach(function(e) {
+        var row = document.createElement('div');
+        row.className = 'env-row';
+        var env = e.querySelector('.env-label').textContent.trim();
+        var url = e.querySelector('.env-url').textContent.trim();
+        var esort = e.getAttribute('data-sort') || '0';
+        row.innerHTML = '<input type="number" class="form-control form-control-sm sort-input" value="' + esort + '" placeholder="序号" min="0">' +
+                        '<input type="text" class="form-control form-control-sm env-input" value="' + htmlEncode(env) + '" placeholder="环境">' +
+                        '<input type="text" class="form-control form-control-sm url-input" value="' + htmlEncode(url) + '" placeholder="地址">' +
+                        '<button type="button" class="btn btn-sm btn-outline-success" onclick="addEnvRow(this)">+</button>' +
+                        '<button type="button" class="btn btn-sm btn-outline-danger" onclick="this.parentElement.remove()">-</button>';
+        document.getElementById('envUrlList').appendChild(row);
+    });
+    if (envItems.length === 0) {
+        addEnvRow(null);
+    }
+
+    var instEl = card.querySelector('.instruction-text');
+    document.getElementById('itemInstruction').value = instEl ? instEl.textContent.trim() : '';
+
+    new bootstrap.Modal(document.getElementById('itemModal')).show();
+}
+
+function htmlEncode(str) {
+    return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+function saveItem() {
+    var categoryIndex = document.getElementById('itemCategoryIndex').value;
+    var itemIndex = document.getElementById('itemIndex').value;
+    var name = document.getElementById('itemName').value.trim();
+    if (!name) {
+        alert('请输入导航名称');
+        return;
+    }
+    var sort = document.getElementById('itemSort').value || '0';
+    var url = document.getElementById('itemUrl').value.trim();
+    var instruction = document.getElementById('itemInstruction').value.trim();
+
+    var envRows = document.querySelectorAll('#envUrlList .env-row');
+    var envs = [], urls = [], envSorts = [];
+    envRows.forEach(function(row) {
+        var s = row.querySelector('.sort-input').value || '0';
+        var env = row.querySelector('.env-input').value.trim();
+        var u = row.querySelector('.url-input').value.trim();
+        envSorts.push(s);
+        envs.push(env);
+        urls.push(u);
+    });
+
+    var params = new URLSearchParams();
+    params.append('categoryIndex', categoryIndex);
+    if (itemIndex !== '') {
+        params.append('itemIndex', itemIndex);
+    }
+    params.append('name', name);
+    params.append('sort', sort);
+    params.append('url', url);
+    params.append('instruction', instruction);
+    envSorts.forEach(function(s) { params.append('envSorts', s); });
+    envs.forEach(function(e) { params.append('envs', e); });
+    urls.forEach(function(u) { params.append('urls', u); });
+
+    apiFetch('/admin/api/save-item', params, function() { location.reload(); });
+}
+
+function deleteItem(catIndex, itemIndex) {
+    if (!confirm('确定删除此导航项？')) return;
+    var params = new URLSearchParams();
+    params.append('categoryIndex', catIndex);
+    params.append('itemIndex', itemIndex);
+    apiFetch('/admin/api/delete-item', params, function() { location.reload(); });
+}
+
+function editCategory(index) {
+    var panel = document.getElementById('panel-cat-' + index);
+    document.getElementById('catEditIndex').value = index;
+    document.getElementById('catEditName').value = panel.getAttribute('data-name') || '';
+    var catSort = panel.getAttribute('data-sort');
+    document.getElementById('catEditSort').value = (catSort && catSort !== '0') ? catSort : '0';
+    new bootstrap.Modal(document.getElementById('categoryEditModal')).show();
+}
+
+function saveCategoryEdit() {
+    var index = document.getElementById('catEditIndex').value;
+    var name = document.getElementById('catEditName').value.trim();
+    if (!name) { alert('请输入分类名称'); return; }
+    var sort = document.getElementById('catEditSort').value || '0';
+    var params = new URLSearchParams();
+    params.append('categoryIndex', index);
+    params.append('name', name);
+    params.append('sort', sort);
+    apiFetch('/admin/api/save-category', params, function() { location.reload(); });
+}
+
+function deleteCategory(index) {
+    if (!confirm('确定删除此分类及其所有导航项？')) return;
+    var params = new URLSearchParams();
+    params.append('categoryIndex', index);
+    apiFetch('/admin/api/delete-category', params, function() {
+        localStorage.setItem('admin-active-panel', 'site');
+        location.reload();
+    });
+}
+
+function showAddCategoryModal() {
+    document.getElementById('categoryName').value = '';
+    new bootstrap.Modal(document.getElementById('categoryModal')).show();
+}
+
+function saveCategory() {
+    var name = document.getElementById('categoryName').value.trim();
+    if (!name) { alert('请输入分类名称'); return; }
+    var params = new URLSearchParams();
+    params.append('name', name);
+    apiFetch('/admin/api/add-category', params, function() { location.reload(); });
+}
+
+function saveSiteConfig() {
+    var params = new URLSearchParams();
+    params.append('title', document.getElementById('siteTitleInput').value.trim());
+    params.append('subtitle', document.getElementById('siteSubtitleInput').value.trim());
+    params.append('footer', document.getElementById('siteFooterInput').value.trim());
+    params.append('theme', document.getElementById('siteThemeInput').value);
+    apiFetch('/admin/api/save-site-config', params, function() { location.reload(); });
+}
+
+function apiFetch(url, params, onSuccess) {
+    fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: params
+    }).then(function(r) {
+        if (r.status === 401) {
+            window.location.href = '/admin/login';
+            return null;
+        }
+        return r.json();
+    }).then(function(data) {
+        if (data && data.success) {
+            onSuccess();
+        } else if (data) {
+            alert('操作失败');
+        }
+    }).catch(function() {
+        window.location.href = '/admin/login';
+    });
+}
+</script>
+</body>
+</html>

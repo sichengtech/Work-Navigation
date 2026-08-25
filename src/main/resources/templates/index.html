@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- 站点标题，可在管理后台"站点设置"中修改 -->
+    <title th:text="${siteTitle}">工作导航</title>
+    <!-- Bootstrap 5 样式（CDN 引入，无需构建） -->
+    <link href="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" th:href="${siteThemeCss}">
+</head>
+<body>
+
+<!-- 顶部导航栏：展示站点标题、副标题和管理入口 -->
+<div class="nav-header">
+    <div class="nav-shell nav-header-inner">
+        <div class="brand-block">
+            <!-- 站点大标题，值来自 NavData.siteTitle -->
+            <h1 th:text="${siteTitle}">工作导航</h1>
+            <!-- 副标题，值来自 NavData.siteSubtitle -->
+            <span class="header-subtitle" th:text="${siteSubtitle}">研发团队内部系统导航</span>
+        </div>
+        <div class="header-actions">
+            <a href="/admin/login" class="admin-link">管理</a>
+        </div>
+    </div>
+</div>
+
+<main class="nav-shell nav-main">
+    <!--
+        自适应网格布局（CSS Grid auto-fit）
+        每列最小约 340px，根据屏幕宽度自动计算列数。
+        分类卡片在此网格中排列。
+    -->
+    <div class="nav-grid">
+        <!-- 遍历所有分类 -->
+        <div th:each="category : ${navData.datas}" class="nav-card">
+            <!-- 分类头部：名称 + 导航项数量 -->
+            <div class="nav-card-header">
+                <span class="nav-card-title" th:text="${category.name}">分类名称</span>
+                <span class="nav-card-badge" th:text="${#lists.size(category.list)}">0</span>
+            </div>
+            <div class="nav-card-body">
+                <!-- 遍历分类下的所有导航项 -->
+                <div th:each="item : ${category.list}" class="nav-link-item">
+                    <div class="nav-link-info">
+                        <!--
+                            导航名称：
+                            - 有直达地址（url 不为空）→ 渲染为可点击链接（二级）
+                            - 无直达地址（url 为空）→ 渲染为纯文本名称（三级）
+                        -->
+                        <a th:if="${#strings.isEmpty(item.url) == false}"
+                           th:href="${item.url}" class="nav-link-name nav-link-direct"
+                           th:text="${item.name}" target="_blank">名称</a>
+                        <span th:if="${#strings.isEmpty(item.url) == true}"
+                              class="nav-link-name" th:text="${item.name}">名称</span>
+                        <!--
+                            导航说明：灰色小字显示在名称下方。
+                            title 属性实现鼠标悬停查看全文（文字截断时有用）。
+                        -->
+                        <span th:if="${#strings.isEmpty(item.instruction) == false}"
+                              class="nav-link-instruction" th:text="${item.instruction}"
+                              th:title="${item.instruction}">说明</span>
+                    </div>
+                    <!--
+                        环境标签：仅当没有直达地址且有环境地址列表时显示（三级）。
+                        每个标签是一个可点击的链接，点击在新窗口打开对应 URL。
+                    -->
+                    <span th:if="${#strings.isEmpty(item.url) == true and #lists.isEmpty(item.items) == false}"
+                          class="nav-link-envs">
+                        <a th:each="envUrl : ${item.items}"
+                           th:href="${envUrl.url}"
+                           th:title="${envUrl.env} + ' : ' + ${envUrl.url}"
+                           th:text="${envUrl.env}"
+                           class="env-tag"
+                           target="_blank"></a>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- 页脚：值来自 NavData.siteFooter，可在管理后台修改 -->
+    <footer class="nav-footer">
+        <span th:text="${siteFooter}">研发工作导航</span>
+        <span class="app-version" th:text="${appVersion}">V1.1</span>
+    </footer>
+</main>
+
+</body>
+</html>

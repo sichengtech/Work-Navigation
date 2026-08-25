@@ -1,0 +1,12 @@
+target/
+*.log
+.idea/
+*.iml
+.settings/
+.project
+.classpath
+.vscode/
+.gstack/
+.DS_Store
+.codebuddy/
+.playwright-cli/

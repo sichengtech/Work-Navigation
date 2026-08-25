@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>管理登录</title>
+    <link href="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+
+<div class="login-wrapper">
+    <div class="login-card">
+        <div class="login-brand">
+            <div class="brand-mark">◆</div>
+            <h3>导航管理后台</h3>
+        </div>
+        <form method="post" th:action="@{/admin/login}">
+            <div th:if="${error}" class="alert alert-danger py-2" th:text="${error}">错误</div>
+            <div class="mb-3">
+                <label class="form-label">管理密码</label>
+                <input type="password" name="password" class="form-control" placeholder="请输入管理密码" required autofocus>
+            </div>
+            <button type="submit" class="btn-login">登录</button>
+        </form>
+        <a href="/" class="login-back">← 返回前台</a>
+        <div class="login-version" th:text="${appVersion}">V1.1</div>
+    </div>
+</div>
+
+</body>
+</html>

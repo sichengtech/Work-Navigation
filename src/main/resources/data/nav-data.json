@@ -1,0 +1,619 @@
+{
+  "siteTitle" : "开源工作导航",
+  "siteSubtitle" : "开发团队常用站点与工具导航",
+  "siteFooter" : "Open Work Navigation",
+  "siteTheme" : "aurora-glass",
+  "datas" : [ {
+    "name" : "示例业务系统",
+    "sort" : 1,
+    "list" : [ {
+      "name" : "门户网站",
+      "sort" : 1,
+      "url" : null,
+      "instruction" : "示例项目的官网、移动端与运营入口。",
+      "items" : [ {
+        "env" : "演示环境",
+        "url" : "https://example.com",
+        "sort" : 1
+      }, {
+        "env" : "移动端",
+        "url" : "https://example.com/mobile",
+        "sort" : 2
+      }, {
+        "env" : "运营入口",
+        "url" : "https://example.com/operations",
+        "sort" : 3
+      } ]
+    }, {
+      "name" : "管理后台",
+      "sort" : 2,
+      "url" : null,
+      "instruction" : "用于演示后台管理、权限和配置入口。",
+      "items" : [ {
+        "env" : "测试环境",
+        "url" : "https://example.com/admin-test",
+        "sort" : 1
+      }, {
+        "env" : "演示环境",
+        "url" : "https://example.com/admin",
+        "sort" : 2
+      } ]
+    }, {
+      "name" : "用户中心",
+      "sort" : 3,
+      "url" : null,
+      "instruction" : "账号、组织、角色与个人资料示例。",
+      "items" : [ {
+        "env" : "前台入口",
+        "url" : "https://example.com/account",
+        "sort" : 1
+      }, {
+        "env" : "管理入口",
+        "url" : "https://example.com/account/admin",
+        "sort" : 2
+      } ]
+    }, {
+      "name" : "订单中心",
+      "sort" : 4,
+      "url" : null,
+      "instruction" : "订单查询、售后处理和业务流程演示。",
+      "items" : [ {
+        "env" : "测试环境",
+        "url" : "https://example.com/orders-test",
+        "sort" : 1
+      }, {
+        "env" : "演示环境",
+        "url" : "https://example.com/orders",
+        "sort" : 2
+      } ]
+    }, {
+      "name" : "内容管理",
+      "sort" : 5,
+      "url" : null,
+      "instruction" : "文章、公告、帮助中心等内容发布示例。",
+      "items" : [ {
+        "env" : "内容后台",
+        "url" : "https://example.com/content",
+        "sort" : 1
+      }, {
+        "env" : "内容预览",
+        "url" : "https://example.com/content/preview",
+        "sort" : 2
+      } ]
+    }, {
+      "name" : "数据看板",
+      "sort" : 6,
+      "url" : null,
+      "instruction" : "业务指标、访问趋势和报表展示示例。",
+      "items" : [ {
+        "env" : "演示看板",
+        "url" : "https://example.com/dashboard",
+        "sort" : 1
+      }, {
+        "env" : "报表中心",
+        "url" : "https://example.com/reports",
+        "sort" : 2
+      } ]
+    }, {
+      "name" : "文件服务",
+      "sort" : 7,
+      "url" : null,
+      "instruction" : "上传、下载、预览与静态资源管理示例。",
+      "items" : [ {
+        "env" : "文件管理",
+        "url" : "https://example.com/files",
+        "sort" : 1
+      }, {
+        "env" : "静态资源",
+        "url" : "https://example.com/assets",
+        "sort" : 2
+      } ]
+    }, {
+      "name" : "消息中心",
+      "sort" : 8,
+      "url" : null,
+      "instruction" : "站内信、通知模板和消息投递示例。",
+      "items" : [ {
+        "env" : "消息列表",
+        "url" : "https://example.com/messages",
+        "sort" : 1
+      }, {
+        "env" : "模板配置",
+        "url" : "https://example.com/messages/templates",
+        "sort" : 2
+      } ]
+    } ]
+  }, {
+    "name" : "开发协作",
+    "sort" : 2,
+    "list" : [ {
+      "name" : "Gitee",
+      "sort" : 1,
+      "url" : null,
+      "instruction" : "代码托管、协作开发和企业仓库管理平台。",
+      "items" : [ {
+        "env" : "官网",
+        "url" : "https://gitee.com",
+        "sort" : 1
+      }, {
+        "env" : "帮助文档",
+        "url" : "https://help.gitee.com",
+        "sort" : 2
+      } ]
+    }, {
+      "name" : "GitCode",
+      "sort" : 2,
+      "url" : null,
+      "instruction" : "面向开发者的代码托管与开源协作平台。",
+      "items" : [ {
+        "env" : "官网",
+        "url" : "https://gitcode.com",
+        "sort" : 1
+      } ]
+    }, {
+      "name" : "开源中国",
+      "sort" : 3,
+      "url" : null,
+      "instruction" : "中文开源社区、资讯、问答和软件库。",
+      "items" : [ {
+        "env" : "官网",
+        "url" : "https://www.oschina.net",
+        "sort" : 1
+      }, {
+        "env" : "动弹",
+        "url" : "https://www.oschina.net/tweets",
+        "sort" : 2
+      } ]
+    }, {
+      "name" : "语雀2",
+      "sort" : 4,
+      "url" : null,
+      "instruction" : "团队知识库、项目文档和协同写作工具。",
+      "items" : [ {
+        "env" : "官网",
+        "url" : "https://www.yuque.com",
+        "sort" : 1
+      }, {
+        "env" : "帮助中心",
+        "url" : "https://www.yuque.com/help",
+        "sort" : 2
+      } ]
+    }, {
+      "name" : "腾讯文档",
+      "sort" : 5,
+      "url" : null,
+      "instruction" : "在线文档、表格、收集表和团队协作。",
+      "items" : [ {
+        "env" : "官网",
+        "url" : "https://docs.qq.com",
+        "sort" : 1
+      } ]
+    }, {
+      "name" : "飞书",
+      "sort" : 6,
+      "url" : null,
+      "instruction" : "即时沟通、文档协作和项目管理平台。",
+      "items" : [ {
+        "env" : "官网",
+        "url" : "https://www.feishu.cn",
+        "sort" : 1
+      }, {
+        "env" : "开放平台",
+        "url" : "https://open.feishu.cn",
+        "sort" : 2
+      } ]
+    }, {
+      "name" : "钉钉",
+      "sort" : 7,
+      "url" : null,
+      "instruction" : "企业沟通、组织协同和应用集成平台。",
+      "items" : [ {
+        "env" : "官网",
+        "url" : "https://www.dingtalk.com",
+        "sort" : 1
+      }, {
+        "env" : "开放平台",
+        "url" : "https://open.dingtalk.com",
+        "sort" : 2
+      } ]
+    }, {
+      "name" : "ProcessOn",
+      "sort" : 8,
+      "url" : null,
+      "instruction" : "流程图、架构图、思维导图和协作绘图。",
+      "items" : [ {
+        "env" : "官网",
+        "url" : "https://www.processon.com",
+        "sort" : 1
+      } ]
+    }, {
+      "name" : "Apifox",
+      "sort" : 9,
+      "url" : null,
+      "instruction" : "API 文档、调试、Mock 与自动化测试。",
+      "items" : [ {
+        "env" : "官网",
+        "url" : "https://apifox.com",
+        "sort" : 1
+      }, {
+        "env" : "帮助文档",
+        "url" : "https://docs.apifox.com",
+        "sort" : 2
+      } ]
+    }, {
+      "name" : "墨刀",
+      "sort" : 10,
+      "url" : null,
+      "instruction" : "产品原型、设计协作和交互演示工具。",
+      "items" : [ {
+        "env" : "官网",
+        "url" : "https://modao.cc",
+        "sort" : 1
+      } ]
+    } ]
+  }, {
+    "name" : "云服务与运维",
+    "sort" : 3,
+    "list" : [ {
+      "name" : "阿里云",
+      "sort" : 1,
+      "url" : null,
+      "instruction" : "云服务器、数据库、对象存储和云原生服务。",
+      "items" : [ {
+        "env" : "官网",
+        "url" : "https://www.aliyun.com",
+        "sort" : 1
+      }, {
+        "env" : "控制台",
+        "url" : "https://home.console.aliyun.com",
+        "sort" : 2
+      } ]
+    }, {
+      "name" : "腾讯云",
+      "sort" : 2,
+      "url" : null,
+      "instruction" : "云服务器、云数据库、CDN 和监控服务。",
+      "items" : [ {
+        "env" : "官网",
+        "url" : "https://cloud.tencent.com",
+        "sort" : 1
+      }, {
+        "env" : "控制台",
+        "url" : "https://console.cloud.tencent.com",
+        "sort" : 2
+      } ]
+    }, {
+      "name" : "华为云",
+      "sort" : 3,
+      "url" : null,
+      "instruction" : "云计算、AI、数据库和企业云服务平台。",
+      "items" : [ {
+        "env" : "官网",
+        "url" : "https://www.huaweicloud.com",
+        "sort" : 1
+      }, {
+        "env" : "控制台",
+        "url" : "https://console.huaweicloud.com",
+        "sort" : 2
+      } ]
+    }, {
+      "name" : "七牛云",
+      "sort" : 4,
+      "url" : null,
+      "instruction" : "对象存储、CDN、音视频和图片处理服务。",
+      "items" : [ {
+        "env" : "官网",
+        "url" : "https://www.qiniu.com",
+        "sort" : 1
+      }, {
+        "env" : "开发者中心",
+        "url" : "https://developer.qiniu.com",
+        "sort" : 2
+      } ]
+    }, {
+      "name" : "又拍云",
+      "sort" : 5,
+      "url" : null,
+      "instruction" : "CDN、云存储、云处理和边缘加速服务。",
+      "items" : [ {
+        "env" : "官网",
+        "url" : "https://www.upyun.com",
+        "sort" : 1
+      }, {
+        "env" : "文档",
+        "url" : "https://help.upyun.com",
+        "sort" : 2
+      } ]
+    }, {
+      "name" : "宝塔面板",
+      "sort" : 6,
+      "url" : null,
+      "instruction" : "服务器运维面板、站点部署和服务管理。",
+      "items" : [ {
+        "env" : "官网",
+        "url" : "https://www.bt.cn",
+        "sort" : 1
+      }, {
+        "env" : "论坛",
+        "url" : "https://www.bt.cn/bbs",
+        "sort" : 2
+      } ]
+    }, {
+      "name" : "Grafana",
+      "sort" : 7,
+      "url" : null,
+      "instruction" : "可观测性数据可视化、监控面板和告警。",
+      "items" : [ {
+        "env" : "官网",
+        "url" : "https://grafana.com",
+        "sort" : 1
+      }, {
+        "env" : "文档",
+        "url" : "https://grafana.com/docs",
+        "sort" : 2
+      } ]
+    }, {
+      "name" : "Prometheus",
+      "sort" : 8,
+      "url" : null,
+      "instruction" : "开源监控、指标采集和告警工具。",
+      "items" : [ {
+        "env" : "官网",
+        "url" : "https://prometheus.io",
+        "sort" : 1
+      }, {
+        "env" : "文档",
+        "url" : "https://prometheus.io/docs",
+        "sort" : 2
+      } ]
+    }, {
+      "name" : "Jenkins",
+      "sort" : 9,
+      "url" : null,
+      "instruction" : "持续集成、持续交付和自动化流水线。",
+      "items" : [ {
+        "env" : "官网",
+        "url" : "https://www.jenkins.io",
+        "sort" : 1
+      }, {
+        "env" : "中文社区",
+        "url" : "https://www.jenkins.io/zh",
+        "sort" : 2
+      } ]
+    }, {
+      "name" : "Docker",
+      "sort" : 10,
+      "url" : null,
+      "instruction" : "容器运行时、镜像仓库和开发环境工具。",
+      "items" : [ {
+        "env" : "官网",
+        "url" : "https://www.docker.com",
+        "sort" : 1
+      }, {
+        "env" : "文档",
+        "url" : "https://docs.docker.com",
+        "sort" : 2
+      } ]
+    } ]
+  }, {
+    "name" : "学习与社区",
+    "sort" : 4,
+    "list" : [ {
+      "name" : "掘金",
+      "sort" : 1,
+      "url" : "https://juejin.cn",
+      "instruction" : "开发者技术社区、文章、课程和沸点。",
+      "items" : [ {
+        "env" : "官网",
+        "url" : "https://juejin.cn",
+        "sort" : 1
+      } ]
+    }, {
+      "name" : "CSDN",
+      "sort" : 2,
+      "url" : null,
+      "instruction" : "中文技术博客、问答、学习资料和社区。",
+      "items" : [ {
+        "env" : "官网",
+        "url" : "https://www.csdn.net",
+        "sort" : 1
+      } ]
+    }, {
+      "name" : "SegmentFault 思否",
+      "sort" : 3,
+      "url" : null,
+      "instruction" : "开发者问答、专栏和技术社区。",
+      "items" : [ {
+        "env" : "官网",
+        "url" : "https://segmentfault.com",
+        "sort" : 1
+      } ]
+    }, {
+      "name" : "博客园",
+      "sort" : 4,
+      "url" : null,
+      "instruction" : "开发者博客、技术文章和知识分享社区。",
+      "items" : [ {
+        "env" : "官网",
+        "url" : "https://www.cnblogs.com",
+        "sort" : 1
+      } ]
+    }, {
+      "name" : "InfoQ 中文",
+      "sort" : 5,
+      "url" : null,
+      "instruction" : "技术新闻、架构实践、行业观点和大会内容。",
+      "items" : [ {
+        "env" : "官网",
+        "url" : "https://www.infoq.cn",
+        "sort" : 1
+      } ]
+    }, {
+      "name" : "阮一峰的网络日志",
+      "sort" : 6,
+      "url" : null,
+      "instruction" : "前端、互联网技术和软件工程相关文章。",
+      "items" : [ {
+        "env" : "博客",
+        "url" : "https://www.ruanyifeng.com/blog",
+        "sort" : 1
+      } ]
+    }, {
+      "name" : "MDN Web 文档",
+      "sort" : 7,
+      "url" : null,
+      "instruction" : "Web 标准、JavaScript、CSS 和浏览器 API 文档。",
+      "items" : [ {
+        "env" : "中文文档",
+        "url" : "https://developer.mozilla.org/zh-CN",
+        "sort" : 1
+      } ]
+    }, {
+      "name" : "菜鸟教程",
+      "sort" : 8,
+      "url" : null,
+      "instruction" : "编程语言、数据库、前端和运维入门教程。",
+      "items" : [ {
+        "env" : "官网",
+        "url" : "https://www.runoob.com",
+        "sort" : 1
+      } ]
+    }, {
+      "name" : "LeetCode 中文",
+      "sort" : 9,
+      "url" : null,
+      "instruction" : "算法题库、面试训练和编程竞赛平台。",
+      "items" : [ {
+        "env" : "中国站",
+        "url" : "https://leetcode.cn",
+        "sort" : 1
+      } ]
+    }, {
+      "name" : "牛客",
+      "sort" : 10,
+      "url" : null,
+      "instruction" : "技术求职、刷题、面试经验和学习社区。",
+      "items" : [ {
+        "env" : "官网",
+        "url" : "https://www.nowcoder.com",
+        "sort" : 1
+      } ]
+    } ]
+  }, {
+    "name" : "在线工具",
+    "sort" : 5,
+    "list" : [ {
+      "name" : "百度翻译",
+      "sort" : 1,
+      "url" : null,
+      "instruction" : "文本翻译、网页翻译和词典查询。",
+      "items" : [ {
+        "env" : "工具入口",
+        "url" : "https://fanyi.baidu.com",
+        "sort" : 1
+      } ]
+    }, {
+      "name" : "有道翻译",
+      "sort" : 2,
+      "url" : null,
+      "instruction" : "在线翻译、词典和文档翻译工具。",
+      "items" : [ {
+        "env" : "工具入口",
+        "url" : "https://fanyi.youdao.com",
+        "sort" : 1
+      } ]
+    }, {
+      "name" : "JSON.cn",
+      "sort" : 3,
+      "url" : null,
+      "instruction" : "JSON 格式化、压缩、校验和在线解析。",
+      "items" : [ {
+        "env" : "格式化",
+        "url" : "https://www.json.cn",
+        "sort" : 1
+      } ]
+    }, {
+      "name" : "站长工具",
+      "sort" : 4,
+      "url" : null,
+      "instruction" : "域名、SEO、备案、测速和网站检测工具集合。",
+      "items" : [ {
+        "env" : "工具入口",
+        "url" : "https://tool.chinaz.com",
+        "sort" : 1
+      }, {
+        "env" : "IP查询",
+        "url" : "https://ip.tool.chinaz.com",
+        "sort" : 2
+      } ]
+    }, {
+      "name" : "IPIP.NET",
+      "sort" : 5,
+      "url" : null,
+      "instruction" : "IP 地址归属地、网络测绘和相关工具。",
+      "items" : [ {
+        "env" : "官网",
+        "url" : "https://www.ipip.net",
+        "sort" : 1
+      }, {
+        "env" : "IP查询",
+        "url" : "https://www.ipip.net/ip.html",
+        "sort" : 2
+      } ]
+    }, {
+      "name" : "正则表达式测试",
+      "sort" : 6,
+      "url" : null,
+      "instruction" : "在线测试正则表达式、匹配结果和替换规则。",
+      "items" : [ {
+        "env" : "菜鸟工具",
+        "url" : "https://c.runoob.com/front-end/854",
+        "sort" : 1
+      } ]
+    }, {
+      "name" : "草料二维码",
+      "sort" : 7,
+      "url" : null,
+      "instruction" : "二维码生成、活码管理和扫码统计工具。",
+      "items" : [ {
+        "env" : "官网",
+        "url" : "https://cli.im",
+        "sort" : 1
+      } ]
+    }, {
+      "name" : "Can I use",
+      "sort" : 8,
+      "url" : null,
+      "instruction" : "浏览器兼容性查询和前端特性支持情况。",
+      "items" : [ {
+        "env" : "官网",
+        "url" : "https://caniuse.com",
+        "sort" : 1
+      } ]
+    }, {
+      "name" : "npm",
+      "sort" : 9,
+      "url" : null,
+      "instruction" : "Node.js 包管理、依赖搜索和包文档。",
+      "items" : [ {
+        "env" : "官网",
+        "url" : "https://www.npmjs.com",
+        "sort" : 1
+      }, {
+        "env" : "文档",
+        "url" : "https://docs.npmjs.com",
+        "sort" : 2
+      } ]
+    }, {
+      "name" : "Maven Repository",
+      "sort" : 10,
+      "url" : null,
+      "instruction" : "Java Maven 依赖搜索、版本查询和坐标复制。",
+      "items" : [ {
+        "env" : "仓库搜索",
+        "url" : "https://mvnrepository.com",
+        "sort" : 1
+      } ]
+    } ]
+  } ]
+}
