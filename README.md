@@ -8,6 +8,24 @@
 
 **工作导航，就是为终结这场混乱而生的统一入口。** 把散落四处的系统全部收纳进一屏之内，分类清晰、一键直达、秒开即用。从此告别收藏夹翻找，告别域名死记硬背——打开页面，所有工具尽在眼前，团队协作效率直接拉满。
 
+---
+
+## 开源地址
+
+项目**完全开源**，欢迎体验、Star 与反馈，让更多团队告别"找系统"的烦恼：
+
+- **国内（Gitee）**：[https://gitee.com/sichengtech_admin/Work-Navigation](https://gitee.com/sichengtech_admin/Work-Navigation)
+- **国外（GitHub）**：[https://github.com/sichengtech/Work-Navigation](https://github.com/sichengtech/Work-Navigation)
+
+## 下载
+
+最新发行版已在两个平台同步发布，任选一个下载即可，开箱即用：
+
+- [Gitee Releases 下载](https://gitee.com/sichengtech_admin/Work-Navigation/releases)
+- [GitHub Releases 下载](https://github.com/sichengtech/Work-Navigation/releases)
+
+---
+
 **核心特性：**
 
 - 前台一屏展示所有导航，通过自适应网格布局充分利用屏幕空间
