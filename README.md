@@ -9,6 +9,8 @@
 **核心特性：**
 
 - 前台一屏展示所有导航，通过自适应网格布局充分利用屏幕空间
+- 内置 **6 套首页主题**，管理后台可一键切换
+- **移动端适配**：窄屏自动放大字号、优化触控区域，手机浏览体验友好
 - 管理后台支持添加、编辑、删除导航条目
 - 零外部依赖——无需数据库，数据存储在 JSON 文件中
 - 单 JAR 部署，`java -jar` 即可运行
@@ -66,12 +68,13 @@ GitHub
 
 ## 快速开始
 
-### 前提条件
+### 方式一：下载发行版（推荐）
 
-- JDK 8 或更高版本（推荐 JDK 8/11/17）
-- Maven 3.x
+从本仓库的 **发行版（Release）** 页面下载最新的 `work-navigation.jar`，保存到任意目录即可运行，无需安装 Maven 构建环境。
 
-### 构建
+### 方式二：源码构建
+
+**前提条件**：JDK 8 或更高版本（推荐 JDK 8/11/17）、Maven 3.x
 
 ```bash
 # 克隆或解压项目后，在项目根目录执行：
@@ -111,7 +114,7 @@ java -jar target/work-navigation.jar
 | 站点标题 | 浏览器标签页标题 `<title>` + 页面顶部大标题 |
 | 副标题 | 顶部标题栏右侧灰色小字 |
 | 页脚 | 页面底部文字 |
-| 首页风格 | 前台首页主题样式，默认「极光玻璃」，可切换「紫晶经典」「深空终端」「松林清晨」 |
+| 首页风格 | 前台首页主题样式，默认「极光玻璃」，可切换「紫晶经典」「深空终端」「松林清晨」「赛博矩阵」「暖阳信笺」 |
 
 内置首页风格：
 
@@ -121,6 +124,8 @@ java -jar target/work-navigation.jar
 | 紫晶经典 | `amethyst-classic` |
 | 深空终端 | `deep-terminal` |
 | 松林清晨 | `pine-morning` |
+| 赛博矩阵 | `cyber-grid` |
+| 暖阳信笺 | `warm-kraft` |
 
 ### 分类管理
 
@@ -189,13 +194,13 @@ work-navigation/
 
 ```json
 {
-  "siteTitle": "工作导航",
-  "siteSubtitle": "研发团队内部系统导航",
-  "siteFooter": "研发工作导航",
+  "siteTitle": "开源工作导航",
+  "siteSubtitle": "开发团队常用站点与工具导航",
+  "siteFooter": "Open Work Navigation",
   "siteTheme": "aurora-glass",
   "datas": [
     {
-      "name": "业务系统入口",
+      "name": "示例业务系统",
       "sort": 1,
       "list": [
         {
@@ -207,9 +212,11 @@ work-navigation/
           ]
         },
         {
-          "name": "企业邮箱",
+          "name": "用户中心",
           "sort": 2,
-          "url": "https://qiye.163.com"
+          "items": [
+            { "env": "前台入口", "url": "https://example.com/account", "sort": 1 }
+          ]
         }
       ]
     }
@@ -255,7 +262,7 @@ work-navigation/
 ├── pom.xml                          # Maven 构建文件
 ├── README.md                        # 本文件
 ├── .gitignore
-├── data/                            # 导航数据文件（运行后自动生成）
+├── data/                            # 导航数据文件（示例数据，运行时可读写）
 ├── doc/
 │   └── 技术方案.md                   # 技术方案文档
 └── src/main/
@@ -270,7 +277,8 @@ work-navigation/
     │   │   ├── NavData.java                  # 根数据（站点配置 + 分类列表）
     │   │   ├── Category.java                 # 分类（名称 + 排序 + 子项列表）
     │   │   ├── NavItem.java                  # 导航项（名称 + 排序 + 直达URL/环境列表+说明）
-    │   │   └── EnvUrl.java                   # 环境地址对（环境名 + URL + 排序）
+    │   │   ├── EnvUrl.java                   # 环境地址对（环境名 + URL + 排序）
+    │   │   └── NavTheme.java                 # 首页主题注册表（主题code → CSS 路径）
     │   ├── service/
     │   │   └── NavService.java               # 核心业务：JSON 读写 + 排序 + 站点配置
     │   └── controller/
@@ -281,7 +289,7 @@ work-navigation/
         ├── static/css/
         │   ├── style.css                     # 前台全局基础样式
         │   ├── admin.css                     # 后台专属样式（深色主题）
-        │   └── themes/                       # 前台首页主题样式（4 套）
+        │   └── themes/                       # 前台首页主题样式（6 套）
         ├── templates/
         │   ├── index.html                    # 前台首页模板
         │   ├── admin-login.html              # 后台登录页模板
