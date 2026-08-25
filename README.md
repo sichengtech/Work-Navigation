@@ -15,6 +15,17 @@
 - 零外部依赖——无需数据库，数据存储在 JSON 文件中
 - 单 JAR 部署，`java -jar` 即可运行
 
+## 界面预览
+
+### 前台首页
+![前台首页](doc/images/screenshot-frontend.png)
+
+### 管理后台登录
+![管理后台登录](doc/images/screenshot-admin-login.png)
+
+### 管理后台
+![管理后台](doc/images/screenshot-admin.png)
+
 ---
 
 ## 导航层级
