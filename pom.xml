@@ -12,7 +12,10 @@
 
     <groupId>com.nav</groupId>
     <artifactId>work-navigation</artifactId>
-    <version>1.0.0</version>
+
+    <!-- 以后升级版本号只需改 pom.xml 一处（<version>），jar 文件名和页面版本号都会自动跟随 -->
+    <version>1.1.0</version>
+    
     <packaging>jar</packaging>
 
     <properties>
@@ -34,7 +37,6 @@
     </dependencies>
 
     <build>
-        <finalName>work-navigation</finalName>
         <plugins>
             <plugin>
                 <groupId>org.springframework.boot</groupId>

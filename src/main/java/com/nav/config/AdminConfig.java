@@ -9,7 +9,7 @@ import org.springframework.stereotype.Component;
  * 从 application.yml 中读取 nav 前缀的配置项：
  * - nav.password:  管理后台登录密码，默认 123456
  * - nav.data-file: 导航数据 JSON 文件路径，默认 data/nav-data.json
- * - nav.version:   应用版本号，默认 V1.1
+ * - nav.version:   应用版本号，默认读取 pom.xml 中的 <version>（打包时由 Maven 过滤注入 application.yml）
  *
  * 可在 JAR 同级放置 application.yml 覆盖默认值。
  */

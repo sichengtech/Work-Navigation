@@ -81,7 +81,7 @@ GitHub
 
 ### 方式一：下载发行版（推荐）
 
-从本仓库的 **发行版（Release）** 页面下载最新的 `work-navigation.jar`，保存到任意目录即可运行，无需安装 Maven 构建环境。
+从本仓库的 **发行版（Release）** 页面下载最新的 `work-navigation-*.jar`，保存到任意目录即可运行，无需安装 Maven 构建环境。
 
 ### 方式二：源码构建
 
@@ -95,7 +95,7 @@ mvn clean package -DskipTests
 ### 运行
 
 ```bash
-java -jar target/work-navigation.jar
+java -jar target/work-navigation-*.jar
 ```
 
 ### 访问
@@ -185,7 +185,7 @@ java -jar target/work-navigation.jar
 
 ```
 work-navigation/
-├── target/work-navigation.jar     # 可执行 JAR
+├── target/work-navigation-*.jar     # 可执行 JAR
 └── data/nav-data.json              # 导航数据文件（自动生成、可读写）
 ```
 
@@ -333,9 +333,9 @@ kill <PID>
 
 ### 如何迁移到另一台服务器？
 
-1. 将 `work-navigation.jar` 复制到目标服务器
+1. 将 `work-navigation-*.jar` 复制到目标服务器
 2. 将 `data/nav-data.json` 复制到同目录
-3. 执行 `java -jar work-navigation.jar`
+3. 执行 `java -jar work-navigation-*.jar`
 
 ---
 

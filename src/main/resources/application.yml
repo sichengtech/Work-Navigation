@@ -10,4 +10,4 @@ spring:
 nav:
   password: 123456
   data-file: data/nav-data.json
-  version: V1.1
+  version: V@project.version@
