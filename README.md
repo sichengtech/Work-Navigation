@@ -12,7 +12,7 @@
 
 ## 开源地址
 
-项目**完全开源**，欢迎体验、Star 与反馈，让更多团队告别"找系统"的烦恼：
+项目**完全开源**（[MIT License](./LICENSE)，无任何限制，可自由使用、修改、商用），欢迎体验、Star 与反馈，让更多团队告别"找系统"的烦恼：
 
 - **国内（Gitee）**：[https://gitee.com/sichengtech_admin/Work-Navigation](https://gitee.com/sichengtech_admin/Work-Navigation)
 - **国外（GitHub）**：[https://github.com/sichengtech/Work-Navigation](https://github.com/sichengtech/Work-Navigation)
